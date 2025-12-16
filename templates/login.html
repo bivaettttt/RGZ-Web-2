@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <h1 class="auth-title">Вход</h1>
+        <p class="auth-subtitle">Введите логин и пароль для доступа к планированию отпусков</p>
+
+        <div class="auth-form">
+            <label class="auth-label" for="login_login">Логин</label>
+            <input class="auth-input" id="login_login" placeholder="например: user001">
+
+            <label class="auth-label" for="login_password">Пароль</label>
+            <input class="auth-input" id="login_password" type="password" placeholder="Введите пароль">
+
+            <button class="auth-button" id="btn_login">Войти</button>
+            <div class="auth-msg" id="login_msg"></div>
+        </div>
+
+        <div class="auth-footer">
+            Нет аккаунта? <a class="auth-link" href="/register">Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='rgz.js') }}"></script>
+{% endblock %}

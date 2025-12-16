@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Планирование отпусков{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="row">
+            <label><b>Год:</b></label>
+            <input id="year" type="number" min="1900" max="2100" style="width:140px;">
+            <button id="btn_load">Показать</button>
+
+        <div style="flex:1"></div>
+
+            <button id="btn_logout">Выйти</button>
+            <button id="btn_delete" class="danger">Удалить аккаунт</button>
+        </div>
+        <div id="status" class="msg"></div>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <div><b>Пользователь:</b> <span id="who"></span></div>
+            <div style="flex:1"></div>
+            <div><b>Выбрано:</b> <span id="count"></span>/4</div>
+        </div>
+        <div id="need" class="warn"></div>
+    </div>
+
+    <div class="card">
+        <table class="weeks">
+        <thead>
+            <tr>
+            <th>Неделя</th>
+            <th>Начало</th>
+            <th>Конец</th>
+            <th>Статус</th>
+            <th></th>
+            </tr>
+        </thead>
+        <tbody id="weeks_body"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='rgz.js') }}"></script>
+{% endblock %}

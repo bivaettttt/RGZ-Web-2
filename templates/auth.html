@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}РГЗ — Вход / Регистрация{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Вход</h2>
+    <div class="row">
+        <input id="login_login" placeholder="Логин">
+        <input id="login_password" type="password" placeholder="Пароль">
+        <button id="btn_login">Войти</button>
+    </div>
+    <div id="login_msg" class="msg"></div>
+</div>
+
+<div class="card">
+    <h2>Регистрация</h2>
+    <div class="row">
+        <input id="reg_full_name" placeholder="Имя (ФИО)">
+        <input id="reg_login" placeholder="Логин">
+        <input id="reg_password" type="password" placeholder="Пароль">
+        <button id="btn_register">Зарегистрироваться</button>
+    </div>
+    <div id="reg_msg" class="msg"></div>
+    <p class="hint">Логин и пароль: латиница, цифры, . _ -</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='rgz.js') }}"></script>
+{% endblock %}

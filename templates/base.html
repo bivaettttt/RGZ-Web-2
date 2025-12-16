@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}РГЗ — Планирование отпусков{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='rgz.css') }}">
+</head>
+
+<body class="page">
+    <header class="topbar">
+        <div class="topbar__inner">
+        <div class="brand">Планирование отпусков</div>
+        </div>
+    </header>
+
+    <main class="container content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+        © Надршин Тимур Ринатович, ФБИ-32, 3 курс, 2025
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
