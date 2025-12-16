@@ -7,7 +7,8 @@ from rgz import rgz, seed_users_if_needed
 def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "super-secret-key-2025")
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///rgz.sqlite3"
+    db_path = os.path.join(os.path.dirname(__file__), "rgz.sqlite3")
+    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_path}"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     db.init_app(app)
