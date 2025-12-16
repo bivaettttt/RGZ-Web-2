@@ -67,7 +67,11 @@ function renderWeeks(model){
 
     for (const w of model.weeks){
         const tr = document.createElement("tr");
-        tr.innerHTML = `
+
+    // Подсветка строки "мой отпуск"
+    if (w.status === "mine") tr.classList.add("is-mine");
+
+    tr.innerHTML = `
         <td>${w.week}</td>
         <td>${w.start}</td>
         <td>${w.end}</td>
@@ -84,19 +88,23 @@ function renderWeeks(model){
     if (model.readonly){
         btn.textContent = "Только просмотр";
         btn.disabled = true;
+        btn.classList.add("btn-readonly");
     } else if (w.status === "free"){
         btn.textContent = "В отпуск";
+        btn.classList.add("btn-book");
         btn.onclick = () => toggleWeek(model.year, w.week);
     } else if (w.status === "mine"){
         btn.textContent = "Снять";
+            btn.classList.add("btn-remove");
         btn.onclick = () => toggleWeek(model.year, w.week);
     } else {
         btn.textContent = "Занято";
         btn.disabled = true;
-    }
+        btn.classList.add("btn-busy");
+        }
 
-    actions.appendChild(btn);
-    tbody.appendChild(tr);
+        actions.appendChild(btn);
+        tbody.appendChild(tr);
     }
 }
 
